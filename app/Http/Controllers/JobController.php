@@ -8,7 +8,7 @@ class JobController extends Controller
 {
    function  index(){
     $jobs = Job::all();
-    return view("job/index" ,['jobs' => $jobs,"name" => "Saad"]);
+    return view("job/index" ,['data' => $jobs,"name" => "Saad"]);
    
    }
 }
