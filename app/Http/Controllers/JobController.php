@@ -6,9 +6,12 @@ use Illuminate\Http\Request;
 
 class JobController extends Controller
 {
-   function  index(){
-    $jobs = Job::all();
-    return view("job/index" ,['data' => $jobs,"name" => "Saad"]);
+
    
+       function index()
+       {
+        
+           return view('home');
+       }
    }
-}
+
