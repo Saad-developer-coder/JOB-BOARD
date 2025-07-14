@@ -1,43 +1,74 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Post;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-    function index()
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
     {
+        //
+        
        $data=Post::cursorPaginate(5);
        return view('post/index',["posts"=>$data,"pageTitle"=>"Blog"]);
     }
 
-    function showid($id)
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
     {
-    //    $post = Post::find($id);
-    //    return view('post.showid', ["post" => $post]);
-    
-    $post = Post::findOrFail($id);
-    return view('post.showid', [
-        'post' => $post,
-        'pageTitle' => 'Blog',]); // or any title you want
+        //
+        return view('post.create', ['pageTitle' => 'Blog-Create New Post']);
     }
 
-    
-    function create(){
-       
-            
-        // $post = Post::create([
-        //     'title' =>"New Post",
-        //     'body' => 'This is a new post.',
-        //     'published' => true,
-        // ]);
-Post::factory(100)->create();
-        return redirect('/blog');;
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
     }
 
-    function delete()
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
     {
-        post::destoroy(4);
-       
-}}
+        //
+        $post = Post::find($id);
+       return view('post.showid', ["post" => $post,"pageTitle" => 'Blog']);
+        // or any title you want
+    
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+         return view('post.edit', ['pageTitle' => 'Edit Post']);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}

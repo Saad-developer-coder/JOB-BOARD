@@ -1,46 +1,70 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\Post;
+
 use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class TagController extends Controller
 {
-    function index()
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
     {
-       $data=Tag::all();
+        //
+         $data=Tag::paginate(10);
        return view('tag/index',["tags"=>$data,"pageTitle"=>"Tag"]);
     }
 
-   
-   function create(){
-
-        Tag::create([
-            "title" => "Css",
-           
-        ]);
-
-        return redirect('/tags');
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+         return view('tag.create', ['pageTitle' => 'Create New Tag']);
     }
- function testManyToMany()
-{
-//     $post1 = Post::find(1);
-//     $post2 = Post::find(2);
-//     $post1->tags()->attach([1,2]); 
-//     $post2->tags()->attach([1]);
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
 
-//     return response()->json([
-//         'message' => 'Tags attached successfully',
-//         'post1' => $post1->tags,
-//         'post2' => $post2->tags,
-        //     ])};
-    // Attaching tag with ID 1 to post with ID 2
-    
-    $tag=Tag::find(3);
-    $tag->posts()->attach(3);
-    return response()->json([
-        'tag' => $tag->title,',
-        posts' => $tag->posts,
-   ])
-   ;}}
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+         $tag= Tag::find($id);
+       return view('tag.showid', ["tag" => $tag,"pageTitle" => 'Tag']);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+          return view('tag.edit', ['pageTitle' => 'Edit Tag']);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}
