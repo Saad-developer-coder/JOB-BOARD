@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('body');
             $table->boolean('published')->default(true);
-            $table->string('author')->after('title');
+           
             $table->timestamps();
         });
     }

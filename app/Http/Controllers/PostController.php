@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\BlogPostRequest;
 use App\Models\Post;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\Request;
+
 
 class PostController extends Controller
 {
@@ -35,9 +37,10 @@ class PostController extends Controller
     {
        $post=new Post();
        $post->title=$request->input('title');
-       $post->author=$request->input('author');
+      
        $post->body=$request->input('body');
        $post->published=$request->has('published'); 
+       $post->user_id = auth()->id(); 
        $post->save();
        return redirect('/blog')->with('success','Post Created Successfully');
     }
@@ -57,22 +60,25 @@ class PostController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Post $post)
     {
-        //
-           $post = Post::findOrFail($id);
+        
          return view('post.edit', ["post"=>$post,'pageTitle' => 'Edit Post ' .  $post->title]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(BlogPostRequest $request, string $id)
+    public function update(BlogPostRequest $request, Post $post)
     {
-       $post = Post::findOrFail($id);
+    
+
+       if($post->user_id !== auth()->id() ) {
+               return redirect('/blog')->with('fail', 'You do not have permission to edit this post.');
+           }
         $post=new Post();
        $post->title=$request->input('title');
-       $post->author=$request->input('author');
+      
        $post->body=$request->input('body');
        $post->published=$request->has('published'); 
        $post->save();

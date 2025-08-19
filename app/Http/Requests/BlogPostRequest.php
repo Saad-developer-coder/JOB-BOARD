@@ -20,14 +20,14 @@ class BlogPostRequest extends FormRequest
     {
         return [
              'title'=> "bail| required|unique:post,title,{$this->input('id')}",
-            'author'=>'required',
+           
             'body'=>'required'
             
         ];
     }
     public function messages(){
         return [ 'title.required'=>'Field is required',
-            'author.required'=>'Field is required',
+           
             'body.required'=>'Field is required',];
     }
 }

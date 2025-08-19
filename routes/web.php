@@ -37,8 +37,43 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Protected routes
  Route::middleware(['auth'])->group(function () {
 
-Route::resource('blog', PostController::class);
+    Route::middleware('role:admin')->group(function () {
+
+Route::delete('/blog/{id}', [PostController::class,'destroy']);
+});
+
+//editors admin
+Route::middleware('role:editor,admin')->group(function () {
+    
+Route::get('/blog/create', [PostController::class,'create']);
+Route::post('/blog', [PostController::class,'store']);
+
+
+Route::middleware('can:update,post')->group(function () {
+    Route::get('/blog/{post}/edit', [PostController::class,'edit']);
+Route::put('/blog/{post}', [PostController::class,'update']);
+
+});
+
+
+});
+
+
+// Route::resource('blog', PostController::class);
+//viewers
+Route::middleware('role:viewer,editor,admin')->group(function () {
+    Route::get('/blog', [PostController::class, 'index']);
+    Route::get('/blog/{id}', [PostController::class, 'show']);
 Route::resource('comment', CommentController::class);});
+
+});
+
+
+
+//admin
+
+
+
 
 
 Route::middleware('OnlyMe')->group(function () {
